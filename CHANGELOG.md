@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 (lanjutan)
+- Melepas manifest `requireAdministrator` agar Snipping Tool bisa menangkap jendela. Elevasi tetap diminta saat Backup atau Restore dijalankan.
+- Merapikan sidebar dan judul, serta mencoba perbaikan bar bawah. Bar bawah masih terpotong pada scaling 125% karena keterbatasan WinForms.
+
 Semua perubahan tercatat dalam format tanggal terbalik.
 
 ## 2026-11-30

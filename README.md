@@ -31,7 +31,7 @@ Beberapa profil dari komputer dan user berbeda dapat hidup berdampingan. GUI mem
 ## Cara pakai
 
 1. Jalankan `Tools Backup Restore.exe` atau `Tools Backup.exe`.
-2. Setujui UAC. Ketiga exe meminta administrator lewat manifest.
+2. Aplikasi berjalan normal. Saat menekan Backup atau Restore, PowerShell akan meminta hak administrator.
 3. Centang komponen yang diinginkan, atau centang **Pilih semua**.
 4. Klik **Backup**. Setelah selesai, muncul popup ringkasan.
 5. Tekan sembarang kunci di jendela PowerShell untuk menutupnya.

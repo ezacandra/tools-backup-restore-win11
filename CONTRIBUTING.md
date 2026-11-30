@@ -13,7 +13,7 @@ Kontribusi diterima lewat pull request.
 - Logika utama ada di `Backup-Settings.ps1`.
 - GUI dibangun dari source C# yang disimpan script build lokal, lalu dikompilasi dengan `csc.exe`.
 - Jaga exe tetap portabel dengan .NET Framework 4.8 dan tanpa dependency pihak ketiga.
-- Pertahankan manifest `requireAdministrator` pada ketiga exe.
+- Jangan menambahkan manifest `requireAdministrator` pada exe, agar Snipping Tool tetap bisa menangkap jendela.
 - Update `CHANGELOG.md` untuk setiap perubahan yang terlihat pengguna.
 
 ## Pengujian minimal

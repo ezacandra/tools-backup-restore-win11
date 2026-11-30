@@ -1,6 +1,11 @@
 # Changelog
 
 ## 2026-11-30 (lanjutan)
+- Mengubah area konten menjadi 2 kolom tanpa scrollbar.
+- Memindahkan tombol Backup dan Restore ke header agar selalu terbaca.
+- Melepas manifest administrator agar Snipping Tool dapat menangkap jendela.
+
+## 2026-11-30 (lanjutan)
 - Melepas manifest `requireAdministrator` agar Snipping Tool bisa menangkap jendela. Elevasi tetap diminta saat Backup atau Restore dijalankan.
 - Merapikan sidebar dan judul, serta mencoba perbaikan bar bawah. Bar bawah masih terpotong pada scaling 125% karena keterbatasan WinForms.
 

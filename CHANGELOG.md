@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-11-30 (lanjutan)
+- Menambahkan panduan: cukup download dan jalankan `Tools Backup Restore.exe`, tanpa file pendamping.
+
+## 2026-11-30 (lanjutan)
 - Menghapus tombol navigasi kategori di sidebar karena semua item sudah terlihat.
 - Memindahkan "Pilih semua" ke bagian atas sidebar agar tidak tertutup.
 

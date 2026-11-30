@@ -37,6 +37,13 @@ Beberapa profil dari komputer dan user berbeda dapat hidup berdampingan. GUI mem
 5. Verifikasi printer, sharing, dan pengaturan utama.
 
 Backup setelah instal ulang tidak akan mengembalikan pengaturan lama.
+## Cara paling singkat
+
+Cukup download `Tools Backup Restore.exe`, lalu jalankan dengan klik ganda. Tidak perlu mengunduh file lain. Script PowerShell dan logo sudah tertanam di dalam exe.
+
+Aplikasi berjalan tanpa UAC. Saat menekan **Backup** atau **Restore**, PowerShell akan meminta hak administrator.
+
+Hasil backup dibuat di folder `Backup-Settings` yang sejajar dengan exe. Karena itu, sebaiknya pindahkan exe ke folder khusus sebelum dipakai, lalu simpan folder `Backup-Settings` ke flash disk setelah backup selesai.
 ## Cara pakai
 
 1. Jalankan `Tools Backup Restore.exe` atau `Tools Backup.exe`.

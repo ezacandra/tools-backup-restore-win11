@@ -12,7 +12,7 @@ Instal ulang menghapus pengaturan per user dan per mesin. Data memang bisa disal
 
 ## Alur wajib
 
-1. **Sebelum instal ulang**, jalankan aplikasi ini, pilih komponen, klik **Backup**.
+1. **Sebelum instal ulang**, cukup download `Tools Backup Restore.exe` dan jalankan. Pilih komponen, lalu klik **Backup**. Script dan logo sudah tertanam, tidak perlu file lain.
 2. Simpan hasil backup di flash disk atau drive eksternal. Jangan simpan di partisi yang akan dihapus.
 3. Lakukan instal ulang Windows 11 sampai selesai.
 4. **Setelah instal ulang selesai**, jalankan aplikasi lagi dari lokasi aman, pilih profil `PC\User`, lalu klik **Restore**.

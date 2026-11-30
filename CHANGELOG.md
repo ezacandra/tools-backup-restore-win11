@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-11-30 (lanjutan)
+- Menghapus tombol navigasi kategori di sidebar karena semua item sudah terlihat.
+- Memindahkan "Pilih semua" ke bagian atas sidebar agar tidak tertutup.
+
+## 2026-11-30 (lanjutan)
 - Mengubah area konten menjadi 2 kolom tanpa scrollbar.
 - Memindahkan tombol Backup dan Restore ke header agar selalu terbaca.
 - Melepas manifest administrator agar Snipping Tool dapat menangkap jendela.

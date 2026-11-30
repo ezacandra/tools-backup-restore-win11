@@ -37,6 +37,10 @@ Beberapa profil dari komputer dan user berbeda dapat hidup berdampingan. GUI mem
 5. Verifikasi printer, sharing, dan pengaturan utama.
 
 Backup setelah instal ulang tidak akan mengembalikan pengaturan lama.
+## Utilitas tambahan
+
+Tombol **High Perf** menjalankan powercfg -s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c untuk mengaktifkan power plan High Performance. Tombol lain mengatur menu klik kanan dan nama komputer.
+
 ## Cara paling singkat
 
 Cukup download `Tools Backup Restore.exe`, lalu jalankan dengan klik ganda. Tidak perlu mengunduh file lain. Script PowerShell dan logo sudah tertanam di dalam exe.

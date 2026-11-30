@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-11-30 (lanjutan)
+- Menambahkan tombol High Perf untuk mengaktifkan power plan High Performance lewat `powercfg -s 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c`.
+
+## 2026-11-30 (lanjutan)
 - Menambahkan panduan: cukup download dan jalankan `Tools Backup Restore.exe`, tanpa file pendamping.
 
 ## 2026-11-30 (lanjutan)

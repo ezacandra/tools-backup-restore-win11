@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Backup', 'Restore', 'Rename', 'RemoveShortcut', 'AddShortcut', 'UseClassicMenu', 'UseModernMenu')]$Mode,
+    [ValidateSet('Backup', 'Restore', 'Rename', 'RemoveShortcut', 'AddShortcut', 'UseClassicMenu', 'UseModernMenu', 'SetHighPerformance')]$Mode,
     [string]$Dest,
     [string]$PrinterName,
     [string]$Items,
@@ -257,6 +257,19 @@ if ($Mode -eq 'Rename') {
     try { [System.Windows.Forms.MessageBox]::Show($msg, 'Tools backup - restore setting windows 11', 'OK', 'Information') | Out-Null } catch { }
     Write-Host ($msg -replace "`n", ' | ')
     return
+}
+if ($Mode -eq 'SetHighPerformance') {
+    $guid = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'
+    try {
+        & powercfg -s $guid 2>$null | Out-Null
+        $msg = 'Power plan High Performance diaktifkan.'
+    } catch {
+        $msg = "Gagal mengaktifkan power plan: $($_.Exception.Message)"
+    }
+    Add-Type -AssemblyName System.Windows.Forms -ErrorAction SilentlyContinue
+    try { [System.Windows.Forms.MessageBox]::Show($msg, 'Tools backup - restore setting windows 11', 'OK', 'Information') | Out-Null } catch { }
+    Write-Host $msg
+    [Environment]::Exit(0)
 }
 Select-Mode
 if ($Items) { $selItems = @($Items -split ',' | ForEach-Object { $_.Trim() }) }

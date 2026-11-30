@@ -28,6 +28,15 @@ Backup-Settings/
 
 Beberapa profil dari komputer dan user berbeda dapat hidup berdampingan. GUI membaca daftar profil otomatis saat jendela mendapat fokus.
 
+## Alur wajib
+
+1. **Sebelum instal ulang**, jalankan aplikasi ini dan klik **Backup**.
+2. Simpan hasil backup di flash disk atau drive eksternal, bukan di partisi yang akan dihapus.
+3. Lakukan instal ulang Windows 11.
+4. **Setelah instal ulang selesai**, jalankan aplikasi lagi dari media aman, pilih profil `PC\User`, lalu klik **Restore**.
+5. Verifikasi printer, sharing, dan pengaturan utama.
+
+Backup setelah instal ulang tidak akan mengembalikan pengaturan lama.
 ## Cara pakai
 
 1. Jalankan `Tools Backup Restore.exe` atau `Tools Backup.exe`.

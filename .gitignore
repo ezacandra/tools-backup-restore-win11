@@ -1,0 +1,15 @@
+# Hasil backup pengguna. Jangan pernah dikirim ke repository publik.
+Backup-Settings/
+*.printerExport
+*.crd
+*.fwpolicy
+
+# File sementara dan artefak lokal
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+~$*
+
+# Sementara sistem
+*.bak

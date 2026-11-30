@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD, Tools backup - restore setting windows 11</title>
+<style>
+:root{--accent:#0381fe;--ink:#1c1c1c;--muted:#666;--line:#dcdcdc;--bg:#fafafa;--card:#fff;--radius:12px}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",sans-serif;padding:28px}
+.wrap{max-width:1100px;margin:auto}
+header{border-bottom:2px solid var(--accent);padding-bottom:14px;margin-bottom:20px}
+h1{font-size:26px;font-weight:600;margin:0 0 6px}
+.pill{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 12px;font-size:12px}
+.meta{color:var(--muted);font-size:12px;margin-top:8px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:18px}
+.summary p{margin:4px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px}
+h2{font-size:16px;font-weight:600;margin:0 0 10px}
+h3{font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--muted)}
+p{margin:6px 0}ul,ol{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+code{font:12px Consolas,monospace;background:#f2f4f7;padding:1px 4px;border-radius:4px}
+.quote{border-left:3px solid var(--line);padding-left:12px;color:var(--muted);margin:8px 0}
+.tag{font-size:11px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:760px){.two{grid-template-columns:1fr}body{padding:14px}}
+@media print{body{background:#fff}section,header,.summary{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Tools backup - restore setting windows 11</h1>
+  <span class="pill">Status: Review</span>
+  <div class="meta">Tanggal 30 November 2026. Owner Reza Candra Setiawan Putra K., S.H., M.Kn. Versi dokumen 1.0.</div>
+</header>
+
+<div class="summary">
+  <p><strong>Apa.</strong> Aplikasi desktop WinForms untuk memilih, menyimpan, dan memulihkan pengaturan Windows 11 secara selektif, termasuk profil printer, SMB, Wi-Fi, browser, dan identitas mesin.</p>
+  <p><strong>Untuk siapa.</strong> Operator dan pengguna lanjutan yang akan install ulang Windows 10 ke Windows 11, pindah PC, atau ingin rollback pengaturan tanpa kehilangan konfigurasi.</p>
+  <p><strong>Mengapa sekarang.</strong> Install bersih menghapus seluruh preferensi. ISO modifikasi seperti Ghost Spectre menambah risiko kepercayaan. Backup manual per item rawan terlewat.</p>
+</div>
+
+<section>
+  <h2>Problem</h2>
+  <p>Install ulang Windows menyimpan data tetapi menghilangkan pengaturan per user dan per mesin. Preset printer, preferensi cetak, sharing folder, kredensial, map drive, wallpaper, dan banyak pengaturan kecil harus diulang satu per satu. Pendekatan ISO modifikasi tidak dapat diverifikasi dan sering membuang komponen yang justru diperlukan, seperti spooler printer atau layanan SMB.</p>
+  <p class="quote">"Saya ingin fresh install Windows 11 tanpa kehilangan setingan apa pun, termasuk profil printer, profil sharing, desktop, dan registry."</p>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Goals</h2>
+    <ul>
+      <li>Mendukung 22 komponen pengaturan yang dapat dipilih satu per satu atau semua.</li>
+      <li>Menyimpan backup per komputer dan per user agar beberapa profil dapat hidup berdampingan.</li>
+      <li>Menyediakan GUI ringan dengan dua tema, pengaturan sisi kiri, dan penjelasan setiap fungsi.</li>
+      <li>Menghasilkan exe portabel yang tidak memerlukan runtime tambahan di Windows 10/11.</li>
+      <li>Memberi peringatan jelas untuk opsi yang melemahkan keamanan atau memerlukan restart.</li>
+      <li>Menjaga ukuran backup tetap kecil dengan tidak menyalin cache dan model AI browser.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Non goals</h2>
+    <ul>
+      <li>Bukan image sistem penuh dan bukan pengganti backup data.</li>
+      <li>Tidak menjamin password dan sesi login Chrome tetap terbaca di PC lain.</li>
+      <li>Tidak mendukung ISO Windows modifikasi seperti Ghost Spectre.</li>
+      <li>Tidak mengganti nama user Windows, hanya nama komputer.</li>
+      <li>Tidak menghapus "Create shortcut" dari menu klasik secara pasti, hanya upaya terbaik.</li>
+      <li>Tidak menyelesaikan blur DPI pada skala 125% tanpa migrasi framework UI.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Success metrics</h2>
+  <table>
+    <tr><th>Metrik</th><th>Target</th><th>Pengukuran</th></tr>
+    <tr><td>Cakupan komponen</td><td>22 item</td><td>Jumlah entri pada menu dan GUI</td></tr>
+    <tr><td>Backup per profil</td><td>Path <code>Backup-Settings\PC\User</code></td><td>Struktur folder hasil backup</td></tr>
+    <tr><td>Ukuran exe GUI</td><td>&lt; 100 KB</td><td>Terukur 96.256 byte</td></tr>
+    <tr><td>Ukuran data backup</td><td>Turun dari 8,9 GB menjadi sekitar 453 MB</td><td>Terukur pada mesin pengembangan</td></tr>
+    <tr><td>Eksekusi backup penuh</td><td>Exit code 0, tanpa error</td><td>Uji 20 item selain Chrome dan restore</td></tr>
+    <tr><td>Ketergantungan eksternal</td><td>Tanpa runtime tambahan</td><td>Exe berjalan dengan .NET Framework 4.8 bawaan Windows</td></tr>
+  </table>
+  <p class="small">Angka yang berstatus terukur berasal dari pengujian di mesin pengembangan. Target bukan klaim performa lintas perangkat.</p>
+</section>
+
+<section>
+  <h2>User stories</h2>
+  <ul>
+    <li>Sebagai operator, saya ingin memilih hanya pengaturan yang berubah agar backup cepat dan mudah dibaca.</li>
+    <li>Sebagai pengguna yang pindah PC, saya ingin backup dikelompokkan per nama komputer dan user agar tidak tertukar.</li>
+    <li>Sebagai pengguna dengan banyak printer, saya ingin preset printer merek apa pun ikut tersimpan.</li>
+    <li>Sebagai administrator kantor, saya ingin pengaturan SMB dan shared folder dapat dipulihkan dengan peringatan risiko.</li>
+    <li>Sebagai pengguna awam, saya ingin setiap tombol memiliki penjelasan singkat di side panel.</li>
+    <li>Sebagai pengguna, saya ingin popup ringkasan setelah proses selesai dan jendela dapat ditutup dengan satu tombol.</li>
+    <li>Sebagai pemilik aplikasi, saya ingin logo dan hak cipta tertanam di exe agar tetap portabel.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Scope, milestone tracker</h2>
+  <table>
+    <tr><th>Fase</th><th>Status</th><th>Isi</th></tr>
+    <tr><td>Fase 1, Core</td><td>Selesai</td><td>Script PowerShell, 22 komponen backup dan restore, profile per PC dan user</td></tr>
+    <tr><td>Fase 2, GUI</td><td>Selesai</td><td>WinForms, side panel kategori, dua tema, checkbox Pilih semua, dropdown profil, popup selesai</td></tr>
+    <tr><td>Fase 3, Identitas</td><td>Selesai</td><td>Logo SVG dan PNG, embedded resource, hak cipta, palet biru One UI compatible, exe portabel</td></tr>
+    <tr><td>Fase 4, Render</td><td>Usulan</td><td>Migrasi ke WPF .NET Framework 4.8 atau Tauri untuk teks tajam di skala 125% dan focus block bulat penuh</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Functional requirements</h2>
+  <table>
+    <tr><th>#</th><th>Komponen</th><th>Sumber</th><th>Perilaku restore</th></tr>
+    <tr><td>1</td><td>Preset printer semua merk</td><td>HKCU\Software\Epson\PRINTER, file UCB, folder vendor, PrinterPorts, Devices, registry printer</td><td>Menimpa atau membuat ulang entri preset dan folder vendor</td></tr>
+    <tr><td>2</td><td>Konfigurasi printer</td><td>PrintBRM, printerExport</td><td>Memulihkan antrean, port, driver, form, dan ACL</td></tr>
+    <tr><td>3</td><td>Share SMB</td><td>LanmanServer\Shares</td><td>Import registry share folder</td></tr>
+    <tr><td>4</td><td>Quick Access</td><td>AutomaticDestinations dan CustomDestinations</td><td>Menyalin database pin, Explorer dimulai ulang</td></tr>
+    <tr><td>5</td><td>SMB compatibility</td><td>Konfigurasi client dan server SMB</td><td>Menonaktifkan signing dan mengizinkan guest login, berisiko</td></tr>
+    <tr><td>6</td><td>Kredensial jaringan</td><td>cmdkey list, folder Credentials dan Vault</td><td>Menyalin file kredensial, file crd dibuat manual lewat credwiz</td></tr>
+    <tr><td>7</td><td>Map drive</td><td>Map Network Drive MRU dan Get-SmbMapping</td><td>Import registry dan skrip net use</td></tr>
+    <tr><td>8</td><td>Chrome</td><td>Bookmarks, Preferences, Bookmarks.bak</td><td>Menyalin file, login Google tetap diperlukan</td></tr>
+    <tr><td>9</td><td>Taskbar dan Start pin</td><td>Taskband reg dan folder User Pinned</td><td>Import reg dan salin pintasan</td></tr>
+    <tr><td>10</td><td>Desktop dan theme</td><td>Control Panel Desktop, Themes, Shell Bags, folder Themes</td><td>Import reg dan salin theme</td></tr>
+    <tr><td>11</td><td>Tampilan Explorer</td><td>Advanced dan CabinetState</td><td>Import reg</td></tr>
+    <tr><td>12</td><td>Font</td><td>Folder Fonts dan registry Fonts</td><td>Salin font dan import reg</td></tr>
+    <tr><td>13</td><td>Environment variable</td><td>HKCU\Environment</td><td>Import reg</td></tr>
+    <tr><td>14</td><td>File hosts</td><td>System32\drivers\etc\hosts</td><td>Timpa file hosts</td></tr>
+    <tr><td>15</td><td>Power plan</td><td>powercfg export</td><td>Import skema bila tersedia, dilewati bila skema error</td></tr>
+    <tr><td>16</td><td>Scheduled task</td><td>System32\Tasks</td><td>Salin folder task</td></tr>
+    <tr><td>17</td><td>Firewall</td><td>netsh advfirewall export</td><td>Import kebijakan firewall, butuh admin</td></tr>
+    <tr><td>18</td><td>Edge</td><td>Bookmarks, Preferences, Bookmarks.bak</td><td>Menyalin file, login tetap diperlukan</td></tr>
+    <tr><td>19</td><td>SMB1</td><td>Get-WindowsOptionalFeature</td><td>Menyimpan status, mengaktifkan atau menonaktifkan saat restore</td></tr>
+    <tr><td>20</td><td>Wi-Fi</td><td>netsh wlan export profile key=clear</td><td>Menambah profil dengan password plaintext</td></tr>
+    <tr><td>21</td><td>Timezone dan region</td><td>Control Panel International, Get-TimeZone</td><td>Import reg dan Set-TimeZone</td></tr>
+    <tr><td>22</td><td>Identitas komputer dan user</td><td>Environment dan ProfileList</td><td>Mencatat nama PC, user, SID, path profil, domain</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Non functional requirements</h2>
+  <ul>
+    <li><strong>Portabilitas.</strong> Exe berjalan pada Windows 10/11 dengan .NET Framework 4.8. Logo tertanam sebagai resource.</li>
+    <li><strong>Ringan.</strong> Tidak ada dependency pihak ketiga. Tidak ada animasi berulang. Tidak ada gambar raster selain logo kecil.</li>
+    <li><strong>Keamanan.</strong> Opsi SMB guest, SMB1, dan Wi-Fi plaintext diberi peringatan di menu dan pesan.</li>
+    <li><strong>Kejelasan status.</strong> Setiap proses menampilkan popup ringkasan lalu menutup PowerShell setelah tombol ditekan.</li>
+    <li><strong>Kontras.</strong> Teks memakai peran utama, sekunder, dan muted. Aksen biru hanya untuk aksi utama dan fokus.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Technical architecture</h2>
+  <ul>
+    <li><code>Backup-Settings.ps1</code> berisi seluruh logika backup, restore, rename, dan tweak.</li>
+    <li>Launcher C# WinForms dikompilasi dengan <code>csc.exe</code>, menyimpan script dan logo sebagai resource.</li>
+    <li>Mode <code>Backup</code>, <code>Restore</code>, <code>Rename</code>, <code>RemoveShortcut</code>, <code>AddShortcut</code>, <code>UseClassicMenu</code>, dan <code>UseModernMenu</code>.</li>
+    <li>Root backup <code>Backup-Settings\&lt;ComputerName&gt;\&lt;UserName&gt;</code>.</li>
+    <li>Restore menerima <code>-Profile</code> untuk memilih profil ketika lebih dari satu backup terdeteksi.</li>
+    <li>GUI membaca daftar profil dari folder yang memiliki subfolder <code>Printer</code>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Risks and mitigations</h2>
+  <table>
+    <tr><th>Risiko</th><th>Dampak</th><th>Mitigasi</th></tr>
+    <tr><td>Skala tampilan 125%</td><td>Teks WinForms sedikit blur</td><td>Rekomendasi override DPI atau skala 100%, atau migrasi WPF/Tauri</td></tr>
+    <tr><td>Kredensial Chrome terikat perangkat</td><td>Login ulang tetap perlu</td><td>Backup ringan hanya bookmark dan preferensi, gunakan Google Sync untuk akun</td></tr>
+    <tr><td>Restore registry menimpa konfigurasi PC tujuan</td><td>Preferensi berubah</td><td>Profile selection, daftar item eksplisit, peringatan di GUI</td></tr>
+    <tr><td>Opsi SMB1 dan guest login</td><td>Pelemahannya keamanan</td><td>Peringatan tertulis, tidak diaktifkan secara default</td></tr>
+    <tr><td>Password Wi-Fi plaintext</td><td>Kebocoran bila folder dibagikan</td><td>Peringatan tertulis dan anjuran menyimpan backup di lokasi aman</td></tr>
+    <tr><td>Power cfg error 0x522</td><td>Backup power plan terlewati</td><td>Dibungkus try/catch, proses lain tetap berjalan</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Acceptance criteria</h2>
+  <ol>
+    <li>Backup dengan semua item selesai dengan exit code 0 dan folder <code>PC\User</code> terbentuk.</li>
+    <li>Restore dengan <code>-Profile</code> berhasil membaca folder profil yang dipilih.</li>
+    <li>Exe GUI menampilkan logo, judul aplikasi, hak cipta, dua tema, dan 22 checkbox.</li>
+    <li>Exe tetap menampilkan logo saat <code>logo.png</code> dihapus sementara.</li>
+    <li>Tombol selesai memunculkan popup ringkasan dan menutup jendela PowerShell setelah tombol ditekan.</li>
+    <li>Perubahan berisiko memiliki teks peringatan yang terlihat sebelum dijalankan.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Open questions</h2>
+  <table>
+    <tr><th>Pertanyaan</th><th>Owner</th><th>Status</th></tr>
+    <tr><td>Apakah migrasi ke WPF perlu dilakukan untuk menghilangkan blur DPI?</td><td>Reza</td><td>Menunggu keputusan</td></tr>
+    <tr><td>Apakah ganti nama user lokal perlu didukung?</td><td>Reza</td><td>Ditolak untuk versi ini</td></tr>
+    <tr><td>Apakah SMB1 kantor benar-benar diperlukan setelah pindah ke SMB2/3?</td><td>Admin kantor</td><td>Menunggu konfirmasi</td></tr>
+    <tr><td>Apakah logo perlu versi khusus tema gelap?</td><td>Desain</td><td>Menunggu keputusan</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Release artifacts</h2>
+  <table>
+    <tr><th>File</th><th>Ukuran</th><th>Catatan</th></tr>
+    <tr><td>Tools Backup Restore.exe</td><td>96.256 byte</td><td>GUI utama, logo tersemat</td></tr>
+    <tr><td>Tools Backup.exe</td><td>sekitar 73 KB</td><td>CLI backup</td></tr>
+    <tr><td>Tools Restore.exe</td><td>sekitar 73 KB</td><td>CLI restore</td></tr>
+    <tr><td>Backup-Settings.ps1</td><td>sekitar 34 KB</td><td>Sumber logika</td></tr>
+    <tr><td>logo.svg, logo-lockup.svg, logo.png</td><td>kecil</td><td>Sumber identitas visual</td></tr>
+    <tr><td>WPF-Mock.html, OneUI9-Mock.html, PRD.html</td><td>dokumen referensi</td><td>Bukan bagian runtime</td></tr>
+  </table>
+</section>
+
+<p class="small">Dokumen ini adalah ringkasan produk dan bukan kontrak hukum. Hak cipta aplikasi: © 2026 Reza Candra Setiawan Putra K., S.H., M.Kn.</p>
+</div>
+</body>
+</html>
